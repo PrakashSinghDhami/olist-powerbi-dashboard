@@ -1,0 +1,21 @@
+// ===== DAX measures for the Olist Power BI dashboard =====
+// Tables loaded from powerbi_data/: kpi_monthly, category_revenue, state_summary, delivery_vs_review, cohort_retention, order_status
+// Create each one with: Home > New measure, then paste ONE line at a time.
+
+Total Revenue = SUM(kpi_monthly[revenue])
+
+Total Orders = SUM(kpi_monthly[orders])
+
+Avg Order Value = DIVIDE([Total Revenue], [Total Orders])
+
+Late Delivery % = DIVIDE(SUM(kpi_monthly[late_orders]), SUM(kpi_monthly[delivered_known]))
+
+Avg Review Score = DIVIDE(SUM(kpi_monthly[review_sum]), SUM(kpi_monthly[review_n]))
+
+Unusual Months = CALCULATE(COUNTROWS(kpi_monthly), kpi_monthly[alert] = "Unusual")
+
+Peak Month Revenue = MAX(kpi_monthly[revenue])
+
+State Late % = DIVIDE(SUM(state_summary[late_orders]), SUM(state_summary[delivered_known]))
+
+State Avg Review = DIVIDE(SUM(state_summary[review_sum]), SUM(state_summary[review_n]))
